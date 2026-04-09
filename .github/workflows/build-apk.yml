@@ -1,0 +1,66 @@
+name: Build Android APK
+
+# 当代码推送到 main 分支时自动运行
+on:
+  push:
+    branches: [ main ]
+  # 也可以手动触发
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      # 第1步：检出代码
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 第2步：配置 Java 环境
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      # 第3步：配置 Flutter 环境
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+          channel: 'stable'
+
+      # 第4步：缓存依赖（加快构建速度）
+      - name: Cache dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pub-cache
+            flutter_app/.dart_tool
+            flutter_app/build
+            flutter_app/android/.gradle
+          key: ${{ runner.os }}-flutter-${{ hashFiles('flutter_app/pubspec.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-flutter-
+            ${{ runner.os }}-
+
+      # 第5步：获取 Flutter 依赖
+      - name: Get dependencies
+        run: |
+          cd flutter_app
+          flutter pub get
+
+      # 第6步：构建 Release APK
+      - name: Build Release APK
+        run: |
+          cd flutter_app
+          flutter build apk --release
+
+      # 第7步：上传 APK 文件到 GitHub
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release.apk
+          path: flutter_app/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
+          if-no-files-found: error
