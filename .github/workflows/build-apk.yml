@@ -1,9 +1,9 @@
 name: Build Android APK
 
-# 当代码推送到 main 分支时自动运行
+# 当代码推送到 main 或 master 分支时自动运行
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   # 也可以手动触发
   workflow_dispatch:
 
