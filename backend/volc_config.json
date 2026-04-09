@@ -1,0 +1,17 @@
+{
+  "apiKey": "62283d99-8ff3-474b-b35b-abfb812dd506",
+  "apiUrl": "https://ark.cn-beijing.volces.com/api/v3",
+  "activeModel": "lite",
+  "models": {
+    "pro": {
+      "name": "豆包2.0 Pro",
+      "modelId": "ep-20240506173629-tqhfz",
+      "description": "更强大的推理能力，适合复杂题目和深度分析"
+    },
+    "lite": {
+      "name": "豆包2.0 Lite",
+      "modelId": "ep-20240506173629-xxxxx",
+      "description": "响应更快，适合简单题目和日常练习"
+    }
+  }
+}
